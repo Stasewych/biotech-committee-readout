@@ -1,6 +1,6 @@
 /* ==========================================================================
    The Biotech Committee Readout — survey definition
-   20 fields total: Section 1 (4) + Section 2 (5) + Section 3 (5, branched) + Section 4 (6)
+   20 fields total: Section 1 (4) + Section 2 (5) + Section 3 (5, branched) + Section 4 (4)
    Questions are numbered for the user; some Section 4 fields are mechanical (email, CTA).
    ========================================================================== */
 
@@ -18,11 +18,12 @@ window.SURVEY = {
       id: 1,
       eyebrow: 'Section 1 of 4',
       title: 'Where you are',
-      sub: "Quick context so we can tailor the snapshot. Honest answers only — there are no aspirational answers in this survey.",
+      sub: "Quick context so we can segment the data. Honest answers only — there are no aspirational answers in this survey. All responses are fully anonymous.",
       questions: [
         {
           id: 'Q1', type: 'single', required: true,
           label: 'What stage is your company at?',
+          helper: 'Helps us segment patterns — early-stage companies face different committee dynamics than later ones.',
           options: [
             'Seed',
             'Series A',
@@ -51,6 +52,7 @@ window.SURVEY = {
         {
           id: 'Q3', type: 'single', required: true,
           label: 'What is your role at the company?',
+          helper: 'Marketing, sales, and founders see different parts of the funnel — this helps us understand which perspective drives the answers.',
           options: [
             'Founder / CEO / Co-founder',
             'CMO / VP Marketing / Head of Marketing',
@@ -65,6 +67,7 @@ window.SURVEY = {
         {
           id: 'Q4', type: 'single', required: true,
           label: 'When you look at your last 3 closed-won deals, what does a typical contract look like financially?',
+          helper: 'Deal size directly shapes committee behavior — larger deals mean more stakeholders and longer evaluation.',
           options: [
             'Sub-$50K annual',
             '$50K–$200K annual',
@@ -82,11 +85,12 @@ window.SURVEY = {
       id: 2,
       eyebrow: 'Section 2 of 4',
       title: 'How you sell',
-      sub: 'The shape of your sale tells us how the website needs to perform when you are not in the room.',
+      sub: 'The shape of your sale tells us how the website needs to perform when you are not in the room. Your answers help us map patterns across the industry.',
       questions: [
         {
           id: 'Q5', type: 'single', required: true,
           label: 'When your last 3 deals closed, how long had it been from the first qualified meeting?',
+          helper: 'Cycle length determines how long the website needs to do your selling without you in the room.',
           options: [
             'Under 3 months',
             '3–6 months',
@@ -101,7 +105,7 @@ window.SURVEY = {
         {
           id: 'Q6', type: 'multi', required: true,
           label: 'When a deal goes to committee review, who tends to be in the room (or on the deal-review thread)?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Understanding who is in the room tells us which trust signals your site needs to carry.',
           options: [
             'Bench scientist / lab lead (often the champion)',
             'CSO / VP R&D / Head of Discovery',
@@ -121,7 +125,7 @@ window.SURVEY = {
         {
           id: 'Q7', type: 'multi', required: true,
           label: 'Before they ever spoke to your sales team, where had your last 3 closed-won customers first heard about you?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Maps how biotech buyers discover vendors — this shapes what the website needs to do at first contact.',
           options: [
             'Industry conference (booth, talk, side event)',
             'Peer / KOL referral',
@@ -139,6 +143,7 @@ window.SURVEY = {
         {
           id: 'Q8', type: 'single', required: true,
           label: 'After your champion gets excited, how often does the deal still die in committee because they cannot sell it upward?',
+          helper: 'This is the core diagnostic question. A high champion-fail rate usually means the website is not equipping them to sell upward.',
           options: [
             'Almost never — when champions are excited, they close',
             'Rarely (<10% of deals)',
@@ -151,7 +156,7 @@ window.SURVEY = {
         {
           id: 'Q9', type: 'multi', required: true,
           label: "What's coming in the next 6 months that makes the website matter more than usual?",
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Context and urgency shape which parts of the website matter most right now.',
           options: [
             'Conference appearance',
             'Fundraise',
@@ -178,12 +183,13 @@ window.SURVEY = {
     {
       id: 4,
       eyebrow: 'Section 4 of 4',
-      title: 'The four gates + what is next',
-      sub: 'The committee evaluates you against four gates. We ask you which one fails for you, and what you would change first.',
+      title: 'The four gates',
+      sub: 'The committee evaluates you against four gates. Your answers help us build an industry-wide benchmark across segments and stages.',
       questions: [
         {
           id: 'Q15', type: 'single', required: true,
           label: 'When deals stall in the buying committee, which signal is most often missing on YOUR website?',
+          helper: 'This is what we are benchmarking. Knowing which gate fails helps map patterns across the industry.',
           options: [
             'Scientific credibility — methodology, peer-reviewed validation, named scientific advisors',
             'Regulatory posture — SOC 2 Type II, 21 CFR Part 11, HIPAA / BAA, GxP, EU AI Act readiness',
@@ -198,6 +204,7 @@ window.SURVEY = {
         {
           id: 'Q16', type: 'single', required: true,
           label: 'When a prospect lands on your website cold, do they perceive you as larger or smaller than you actually are?',
+          helper: 'Perception gap is one of the strongest predictors of website effectiveness in committee sales.',
           options: [
             'Significantly larger than we are',
             'About right',
@@ -209,6 +216,7 @@ window.SURVEY = {
         {
           id: 'Q17', type: 'single', required: true,
           label: 'When you imagine the single most valuable thing your website needs to do better in the next 6 months, what is it?',
+          helper: 'Helps us understand what the industry prioritizes — and where the biggest gaps are.',
           options: [
             'Win the committee (improve credibility / trust signals)',
             'Educate buyers faster (compress sales cycle)',
@@ -227,21 +235,6 @@ window.SURVEY = {
           helper: 'Optional — one or two sentences are plenty.',
           placeholder: '...',
         },
-        {
-          id: 'Q19', type: 'email', required: true,
-          label: 'Work email',
-          helper: "We'll send your personalized snapshot within 24 hours, from a real person on our team — no automation.",
-          placeholder: 'you@company.com',
-        },
-        {
-          id: 'Q20', type: 'single', required: true,
-          label: 'Would you like a free 20-min walkthrough of YOUR site against the four gates we are benchmarking?',
-          options: [
-            'Yes — book me',
-            'Maybe — keep in touch',
-            'No thanks — just send the snapshot',
-          ],
-        },
       ],
     },
   ],
@@ -253,7 +246,7 @@ window.SURVEY = {
       questions: [
         { id: 'Q10A', type: 'multi', required: true,
           label: 'When deals come down to a vendor shortlist, which incumbent do you most often compete against?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Competitive landscape shapes which positioning signals matter on your site.',
           options: [
             'Veeva Vault Clinical Suite', 'Medidata Rave',
             'Oracle Health Sciences (Siebel CTMS / InForm)', 'IQVIA / Calyx',
@@ -263,7 +256,7 @@ window.SURVEY = {
           ] },
         { id: 'Q11A', type: 'multi', required: true,
           label: 'When a deal stalls in security or compliance review, which requirement most often delays it?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Knowing which compliance gates slow deals tells us what trust signals need to be visible on the site.',
           options: [
             '21 CFR Part 11 + computer system validation (CSV) documentation',
             'HIPAA + BAA negotiation',
@@ -276,7 +269,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12A', type: 'multi', required: true,
           label: 'What workflow does your product primarily replace?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Workflow scope determines how the website needs to present your product.',
           options: [
             'Site startup / activation',
             'eTMF / document management',
@@ -289,6 +282,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13A', type: 'single', required: true,
           label: 'When a champion brings you in, who is that person most often?',
+          helper: 'The champion role tells us who forwards your site to the committee — and what they look for.',
           options: [
             'VP Clinical Operations',
             'Head of Clinical Data Management',
@@ -300,6 +294,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14A', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'SCOPE Summit',
             'DIA Annual / DIA Europe',
@@ -318,7 +313,7 @@ window.SURVEY = {
       questions: [
         { id: 'Q10B', type: 'multi', required: true,
           label: 'When deals come down to a vendor shortlist, which incumbent do you most often compete against?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Competitive landscape shapes which positioning signals matter on your site.',
           options: [
             'Benchling', 'Dotmatics (now Siemens)',
             'LabVantage / STARLIMS', 'Revvity Signals (Signals One / ChemDraw / Spotfire)',
@@ -328,7 +323,7 @@ window.SURVEY = {
           ] },
         { id: 'Q11B', type: 'multi', required: true,
           label: 'When a deal stalls in IT or security review, which gate most often slows it down?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Knowing which gates slow deals tells us what trust signals need to be visible on the site.',
           options: [
             'SOC 2 Type II readiness',
             'Integration with identity provider (Okta / Entra ID / SAML SSO)',
@@ -341,7 +336,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12B', type: 'multi', required: true,
           label: "What is your product's primary scope?",
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Product scope determines how the website needs to present your platform.',
           options: [
             'ELN — electronic lab notebook',
             'LIMS — sample / inventory management',
@@ -354,6 +349,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13B', type: 'single', required: true,
           label: 'When a champion brings you in, who is that person most often?',
+          helper: 'The champion role tells us who forwards your site to the committee — and what they look for.',
           options: [
             'Bench scientist / postdoc (PLG entry)',
             'Head of Lab Operations',
@@ -365,6 +361,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14B', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'Bio-IT World',
             'SLAS International',
@@ -383,7 +380,7 @@ window.SURVEY = {
       questions: [
         { id: 'Q10C', type: 'multi', required: true,
           label: 'When deals come down to a vendor shortlist, which incumbent do you most often compete against?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Competitive landscape shapes which positioning signals matter on your site.',
           options: [
             'Veeva Vault QMS / RIM / QualityDocs',
             'MasterControl', 'Sparta Systems TrackWise',
@@ -394,7 +391,7 @@ window.SURVEY = {
           ] },
         { id: 'Q11C', type: 'multi', required: true,
           label: 'When a deal stalls, which compliance topic most often dominates the buyer evaluation?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Knowing which compliance topics dominate tells us what trust signals need to be front and center on the site.',
           options: [
             '21 CFR Part 11 (audit trails, e-signatures, validation)',
             'GxP — GCP / GLP / GMP',
@@ -408,7 +405,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12C', type: 'multi', required: true,
           label: 'What scope does your product cover?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Product scope determines how the website needs to organize your capabilities.',
           options: [
             'eQMS — deviations, CAPA, change control',
             'eDOC / SOP management',
@@ -421,6 +418,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13C', type: 'single', required: true,
           label: 'When a champion brings you in, who is that person most often?',
+          helper: 'The champion role tells us who forwards your site to the committee — and what they look for.',
           options: [
             'VP / Head of Quality',
             'VP / Head of Regulatory Affairs',
@@ -432,6 +430,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14C', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'DIA Annual / DIA Europe',
             'ISPE Annual',
@@ -449,7 +448,7 @@ window.SURVEY = {
       questions: [
         { id: 'Q10D', type: 'multi', required: true,
           label: 'When deals come down to a vendor shortlist, which incumbent do you most often compete against?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Competitive landscape shapes which positioning signals matter on your site.',
           options: [
             'Oracle Argus Safety',
             'ArisGlobal LifeSphere',
@@ -462,7 +461,7 @@ window.SURVEY = {
           ] },
         { id: 'Q11D', type: 'multi', required: true,
           label: 'Which regulatory standard most often dominates buyer evaluation?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. The regulatory standards your buyers evaluate against determine what the website needs to demonstrate.',
           options: [
             'ICH E2B(R3) compliance',
             'EMA EudraVigilance gateway',
@@ -475,7 +474,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12D', type: 'multi', required: true,
           label: "What is your product's primary differentiation?",
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Your differentiation story shapes how the website needs to position you against incumbents.',
           options: [
             'AI / NLP for case intake & triage',
             'Faster ICSR processing time',
@@ -488,6 +487,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13D', type: 'single', required: true,
           label: 'When a champion brings you in, who is that person most often?',
+          helper: 'The champion role tells us who forwards your site to the committee — and what they look for.',
           options: [
             'VP / Head of Pharmacovigilance',
             'Chief Medical Safety Officer',
@@ -499,6 +499,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14D', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'DIA Annual',
             'ISoP (International Society of Pharmacovigilance)',
@@ -516,7 +517,7 @@ window.SURVEY = {
       questions: [
         { id: 'Q10E', type: 'multi', required: true,
           label: 'When deals come down to a vendor shortlist, which incumbent do you most often compete against?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Competitive landscape shapes which positioning signals matter on your site.',
           options: [
             'Tempus', 'Flatiron Health', 'Komodo Health', 'Datavant', 'Truveta',
             'IQVIA RWE', 'ConcertAI', 'Aetion',
@@ -525,6 +526,7 @@ window.SURVEY = {
           ] },
         { id: 'Q11E', type: 'single', required: true,
           label: 'What data asset is your moat?',
+          helper: 'Your data moat shapes how the website needs to frame your differentiation.',
           options: [
             'Proprietary patient-level clinical data',
             'Linked claims + EHR data',
@@ -537,6 +539,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12E', type: 'single', required: true,
           label: 'Which buyer department drives most of your pipeline?',
+          helper: 'Tells us which department the site needs to speak to first — and which gate matters most.',
           options: [
             'Real-World Evidence / HEOR',
             'Medical Affairs',
@@ -549,7 +552,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13E', type: 'multi', required: true,
           label: 'When a deal stalls, which compliance topic most often dominates the security review?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Knowing which compliance gates slow deals tells us what trust signals the site needs.',
           options: [
             'HIPAA / BAA for PHI access',
             'GDPR + EU data residency',
@@ -562,6 +565,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14E', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'ISPOR (HEOR)',
             'ASCO / AACR (oncology RWE)',
@@ -580,7 +584,7 @@ window.SURVEY = {
       questions: [
         { id: 'Q10F', type: 'multi', required: true,
           label: 'When deals come down to a vendor shortlist, which incumbent do you most often compete against?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Competitive landscape shapes which positioning signals matter on your site.',
           options: [
             'Werum / Körber PAS-X',
             'Rockwell Plex for Life Sciences',
@@ -594,7 +598,7 @@ window.SURVEY = {
           ] },
         { id: 'Q11F', type: 'multi', required: true,
           label: 'Which compliance topic most often dominates buyer evaluation?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Compliance requirements determine which trust signals need to be visible on the site.',
           options: [
             '21 CFR Part 11 + EU GMP Annex 11',
             'GMP / cGMP validation',
@@ -607,7 +611,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12F', type: 'multi', required: true,
           label: "What is your product's primary scope?",
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Product scope determines how the website needs to present your platform.',
           options: [
             'MES — manufacturing execution',
             'Electronic Batch Records (eBR)',
@@ -620,6 +624,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13F', type: 'single', required: true,
           label: 'When a champion brings you in, who is that person most often?',
+          helper: 'The champion role tells us who forwards your site to the committee — and what they look for.',
           options: [
             'VP Manufacturing / Head of Operations',
             'MSAT lead',
@@ -632,6 +637,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14F', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'ISPE Annual',
             'INTERPHEX',
@@ -649,7 +655,7 @@ window.SURVEY = {
       questions: [
         { id: 'Q10G', type: 'multi', required: true,
           label: 'When deals come down to a vendor shortlist, which incumbent do you most often compete against?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Competitive landscape shapes which positioning signals matter on your site.',
           options: [
             'Schrödinger',
             'OpenEye / Cadence',
@@ -661,6 +667,7 @@ window.SURVEY = {
           ] },
         { id: 'Q11G', type: 'single', required: true,
           label: 'How is your product priced?',
+          helper: 'Pricing model affects which buyer personas and committee dynamics your site needs to address.',
           options: [
             'Per-seat SaaS subscription',
             'Per-project / per-target license',
@@ -672,6 +679,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12G', type: 'single', required: true,
           label: 'What is your scientific moat?',
+          helper: 'Your moat shapes what the committee looks for on the website — publications, benchmarks, or partnerships.',
           options: [
             'Proprietary training data',
             'Vertical foundation model (single modality)',
@@ -684,6 +692,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13G', type: 'single', required: true,
           label: 'When a champion brings you in, who is that person most often?',
+          helper: 'The champion role tells us who forwards your site to the committee — and what they look for.',
           options: [
             'CSO / VP Discovery',
             'Head of Computational Chemistry',
@@ -696,6 +705,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14G', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'Bio-IT World',
             'ACS National Meeting (chemistry)',
@@ -717,6 +727,7 @@ window.SURVEY = {
           placeholder: 'e.g., An AI-driven platform that helps biotechs ___' },
         { id: 'Q11H', type: 'single', required: true,
           label: "Who's your primary buyer department?",
+          helper: 'Tells us which department the site needs to speak to first.',
           options: [
             'R&D / Discovery',
             'Clinical Operations',
@@ -729,7 +740,7 @@ window.SURVEY = {
           ] },
         { id: 'Q12H', type: 'multi', required: true,
           label: 'When a deal stalls, which compliance topic most often dominates the security review?',
-          helper: 'Select all that apply.',
+          helper: 'Select all that apply. Knowing which compliance topics come up helps map what trust signals are most needed across the industry.',
           options: [
             '21 CFR Part 11 / GxP',
             'HIPAA + BAA',
@@ -742,6 +753,7 @@ window.SURVEY = {
           ] },
         { id: 'Q13H', type: 'single', required: true,
           label: 'When a champion brings you in, who is that person most often?',
+          helper: 'The champion role tells us who forwards your site to the committee — and what they look for.',
           options: [
             'Founder / CEO at customer',
             'Department VP (R&D, Clinical, Regulatory, Mfg, Commercial)',
@@ -752,6 +764,7 @@ window.SURVEY = {
           ] },
         { id: 'Q14H', type: 'single', required: true,
           label: 'Which conference has driven your highest-quality pipeline in the last 12 months?',
+          helper: 'Maps where your pipeline starts — and what the website needs to reinforce after first contact.',
           options: [
             'JPM Healthcare',
             'BIO International',

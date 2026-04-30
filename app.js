@@ -81,12 +81,12 @@ function renderLanding() {
           <h1 class="hero-title">Is your website <span class="accent-orange">winning the committee</span> or losing it after the demo?</h1>
         </div>
         <aside class="hero-side">
-          <p class="hero-sub">A structured diagnostic for biotech SaaS founders and marketers. Identifies where your website wins or loses the multi-stakeholder committee that decides on your enterprise deal — and what to fix first.</p>
+          <p class="hero-sub">Anonymous survey for biotech SaaS teams. We are collecting real data on how buying committees evaluate vendors across segments — which gates stall deals, where champions lose internal support, and what signals are missing. Fill it out, and when we have enough responses, you get the aggregate picture for your segment: patterns, gaps, and benchmarks you can actually use.</p>
           <div class="hero-cta-row">
             <a href="#" class="btn btn-primary" onclick="event.preventDefault();start();">Start the Readout <span class="arrow">→</span></a>
             <a href="#how" class="btn btn-secondary">How it works</a>
           </div>
-          <p class="hero-meta">4 sections · ~7 minutes · personal snapshot in 24h · no payment</p>
+          <p class="hero-meta">4 sections · ~7 minutes · fully anonymous · aggregate results shared with participants</p>
         </aside>
       </section>
 
@@ -116,13 +116,16 @@ function renderLanding() {
           </article>
 
           <article class="how-card">
-            <h3 class="how-card-title">A real snapshot, not a score</h3>
+            <h3 class="how-card-title">Aggregate findings, not a sales pitch</h3>
             <svg class="how-card-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="32" cy="32" r="24"/>
               <path d="M20 33 L29 42 L46 22"/>
             </svg>
-            <p class="how-card-body">Within 24 hours, a real person on our team sends you a 2-page personal snapshot — which of the four committee gates is failing for you, and what to fix first.</p>
+            <p class="how-card-body">When we collect enough responses across the industry, every participant receives the aggregate findings — patterns, benchmarks, and insights by segment and stage. No individual data is ever shared.</p>
           </article>
+        </div>
+        <div class="anon-notice">
+          <p class="anon-notice-text"><strong>Your data is anonymous.</strong> We do not collect names, company names, or any information that identifies you or your organization. Responses are aggregated across the industry. Individual answers are never shared, published, or used for sales outreach.</p>
         </div>
       </section>
 
@@ -426,7 +429,6 @@ async function submit() {
 /* ----------------------------- thanks ------------------------------------ */
 
 function renderThanks() {
-  const wantsCall = state.answers.Q20 === 'Yes — book me';
   $app.innerHTML = `
     <header class="site-header">
       <a href="#" class="brand" onclick="event.preventDefault();reset();">norml.studio</a>
@@ -434,12 +436,9 @@ function renderThanks() {
 
     <main class="thanks">
       <p class="thanks-eyebrow">Submission received</p>
-      <h1 class="thanks-title">Your snapshot is being written by a real person.</h1>
-      <p class="thanks-body">We don't auto-generate this. Within 24 business hours you'll receive a 2-page personal snapshot from one of our team — Max or Zhenia — naming which of the four committee gates is failing for you, with concrete fixes specific to your segment, stage, and what's coming up in the next 6 months.</p>
-      ${wantsCall ? `
-      <p class="thanks-body">You also asked for a 20-minute walkthrough — we'll send a Calendly link in the same email so you can pick a time that works.</p>
-      ` : ''}
-      <p class="thanks-meta"><span class="check">✓</span> Email confirmed: ${escapeHtml(state.answers.Q19 || '')}</p>
+      <h1 class="thanks-title">Thank you for contributing to the study.</h1>
+      <p class="thanks-body">Your responses are fully anonymous. When we collect enough data across the biotech SaaS industry, we will publish aggregate findings — patterns, benchmarks, and insights on how committees evaluate vendors across segments and stages. No individual data is ever shared.</p>
+      <p class="thanks-body">We will share the results publicly once we reach a meaningful sample size. Follow Norml Studio to stay updated.</p>
       <p class="thanks-meta"><span class="check">✓</span> Segment: ${escapeHtml((SURVEY.branches[state.answers.Q2] || {}).label || '—')}</p>
       <p class="thanks-meta"><span class="check">✓</span> Stage: ${escapeHtml(state.answers.Q1 || '—')}</p>
     </main>
